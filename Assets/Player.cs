@@ -5,18 +5,22 @@ public class Player : MonoBehaviour
     public Animator anim { get; private set; }
     public Rigidbody2D rb { get; private set; }
 
-    private PlayerInputSet input;
+    public PlayerInputSet input { get; private set; }
     private StateMachine stateMachine;
     public Player_IdleState idleState { get; private set; }
     public Player_MoveState moveState { get; private set; }
+    public Player_JumpState jumpState { get; private set; }
+    public Player_FallState fallState { get; private set; }
 
     [Header("Movment Details")]
 
     public float moveSpeed = 8.0f;
+    public float jumpForce = 5f;
+
     private bool facingRight = true;
-
-
     public Vector2 moveInput { get; private set; }
+
+
 
     private void Awake()
     {
@@ -28,6 +32,8 @@ public class Player : MonoBehaviour
 
         idleState = new Player_IdleState(stateMachine, this, "idle");
         moveState = new Player_MoveState(stateMachine, this, "move");
+        jumpState = new Player_JumpState(stateMachine, this, "jumpFall");
+        fallState = new Player_FallState(stateMachine, this, "jumpFall");
     }
 
     private void OnEnable()

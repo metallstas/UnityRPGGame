@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_IdleState : EntityState
+public class Player_IdleState : Player_GraundedState
 {
     public Player_IdleState(StateMachine stateMachine, Player player, string stateName) : base(stateMachine, player, stateName)
     {
@@ -11,8 +11,7 @@ public class Player_IdleState : EntityState
         base.Update();
 
         if (player.moveInput.x != 0)
-        {
             stateMachine.ChangeState(player.moveState);
-        }
+
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_MoveState : EntityState
+public class Player_MoveState : Player_GraundedState
 {
     public Player_MoveState(StateMachine stateMachine, Player player, string stateName) : base(stateMachine, player, stateName)
     {
