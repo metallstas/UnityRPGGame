@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     public Player_FallState fallState { get; private set; }
     public Player_WallSlideState wallSlideState { get; private set; }
     public PLayer_WallJumpState wallJumpState { get; private set; }
+    public Player_DashState dashState { get; private set; }
 
     [Header("Movment Details")]
 
@@ -23,6 +24,8 @@ public class Player : MonoBehaviour
 
     public float inAirMoveMultiplier = .8f; // should be from 0 yo 1
     public float wallSlideSlowMiltiplier = .3f;
+    public float dashDuration = 0.25f;
+    public float dashSpeed = 20;
 
     private bool facingRight = true;
     public int facingDir { get; private set; } = 1;
@@ -51,6 +54,7 @@ public class Player : MonoBehaviour
         fallState = new Player_FallState(stateMachine, this, "jumpFall");
         wallSlideState = new Player_WallSlideState(stateMachine, this, "wallSlide");
         wallJumpState = new PLayer_WallJumpState(stateMachine, this, "jumpFall");
+        dashState = new Player_DashState(stateMachine, this, "dash");
     }
 
     private void OnEnable()
