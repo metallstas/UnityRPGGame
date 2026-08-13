@@ -12,16 +12,20 @@ public class Player : MonoBehaviour
     public Player_JumpState jumpState { get; private set; }
     public Player_FallState fallState { get; private set; }
     public Player_WallSlideState wallSlideState { get; private set; }
+    public PLayer_WallJumpState wallJumpState { get; private set; }
 
     [Header("Movment Details")]
 
     public float moveSpeed = 8.0f;
     public float jumpForce = 5f;
+
+    public Vector2 wallJumpForce;
+
     public float inAirMoveMultiplier = .8f; // should be from 0 yo 1
     public float wallSlideSlowMiltiplier = .3f;
 
     private bool facingRight = true;
-    private int facingDir = 1;
+    public int facingDir { get; private set; } = 1;
     public Vector2 moveInput { get; private set; }
 
     [Header("Collision detection")]
@@ -46,6 +50,7 @@ public class Player : MonoBehaviour
         jumpState = new Player_JumpState(stateMachine, this, "jumpFall");
         fallState = new Player_FallState(stateMachine, this, "jumpFall");
         wallSlideState = new Player_WallSlideState(stateMachine, this, "wallSlide");
+        wallJumpState = new PLayer_WallJumpState(stateMachine, this, "jumpFall");
     }
 
     private void OnEnable()
