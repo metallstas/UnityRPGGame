@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player_FallState : EntityState
+public class Player_FallState : Player_AiredState
 {
     public Player_FallState(StateMachine stateMachine, Player player, string animBoolName) : base(stateMachine, player, animBoolName)
     {
@@ -10,6 +10,11 @@ public class Player_FallState : EntityState
     {
         base.Update();
 
-        // if Player detecting the ground below, if yes go to idle state 
+        if (player.groundDetected)
+            stateMachine.ChangeState(player.idleState);
+
+        if (player.wallDetected)
+            stateMachine.ChangeState(player.wallSlideState);
+
     }
 }

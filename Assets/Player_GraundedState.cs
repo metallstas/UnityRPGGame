@@ -10,6 +10,9 @@ public class Player_GraundedState : EntityState
     {
         base.Update();
 
+        if (rb.linearVelocity.y < 0 && !player.groundDetected)
+            stateMachine.ChangeState(player.fallState);
+
         if (input.Player.Jump.WasPerformedThisFrame())
             stateMachine.ChangeState(player.jumpState);
     }
