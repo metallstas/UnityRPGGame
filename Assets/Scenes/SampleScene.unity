@@ -753,6 +753,7 @@ GameObject:
   - component: {fileID: 723640504}
   - component: {fileID: 723640506}
   - component: {fileID: 723640505}
+  - component: {fileID: 723640507}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -852,6 +853,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &723640507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723640503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ff3787293abd9478b5e37f33f4d5c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &772943248
 GameObject:
   m_ObjectHideFlags: 0
@@ -1017,6 +1030,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6996e0dcf884ff44ba3263a0de67ecc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackVelocity: {x: 3, y: 1.5}
+  attackVelocityDuration: 0.1
   moveSpeed: 8
   jumpForce: 12
   wallJumpForce: {x: 6, y: 12}

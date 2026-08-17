@@ -14,6 +14,12 @@ public class Player : MonoBehaviour
     public Player_WallSlideState wallSlideState { get; private set; }
     public PLayer_WallJumpState wallJumpState { get; private set; }
     public Player_DashState dashState { get; private set; }
+    public Player_BasicAttackState basicAttackState { get; private set; }
+
+    [Header("Attack Details")]
+
+    public Vector2 attackVelocity;
+    public float attackVelocityDuration = .1f;
 
     [Header("Movment Details")]
 
@@ -55,6 +61,7 @@ public class Player : MonoBehaviour
         wallSlideState = new Player_WallSlideState(stateMachine, this, "wallSlide");
         wallJumpState = new PLayer_WallJumpState(stateMachine, this, "jumpFall");
         dashState = new Player_DashState(stateMachine, this, "dash");
+        basicAttackState = new Player_BasicAttackState(stateMachine, this, "basicAttack");
     }
 
     private void OnEnable()
@@ -80,6 +87,11 @@ public class Player : MonoBehaviour
     {
         HandleCollisionDetection();
         stateMachine.UpdateActiveState();
+    }
+
+    public void CallAnimationTrigger()
+    {
+        stateMachine.currentState.CallAnimationTrigger();
     }
 
     public void SetVelocity(float xVelocity, float yVelocity)
