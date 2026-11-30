@@ -16,10 +16,12 @@ public class Player : MonoBehaviour
     public PLayer_WallJumpState wallJumpState { get; private set; }
     public Player_DashState dashState { get; private set; }
     public Player_BasicAttackState basicAttackState { get; private set; }
+    public Player_JumpAttackState jumpAttackState { get; private set; }
 
     [Header("Attack Details")]
 
     public Vector2[] attackVelocity;
+    public Vector2 jumpAttackVelocity;
     public float attackVelocityDuration = .1f;
     public float comboResetTime = 1f;
     private Coroutine queuedAttackCo;
@@ -65,6 +67,7 @@ public class Player : MonoBehaviour
         wallJumpState = new PLayer_WallJumpState(stateMachine, this, "jumpFall");
         dashState = new Player_DashState(stateMachine, this, "dash");
         basicAttackState = new Player_BasicAttackState(stateMachine, this, "basicAttack");
+        jumpAttackState = new Player_JumpAttackState(stateMachine, this, "jumpAttack");
     }
 
     private void OnEnable()

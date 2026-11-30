@@ -11,7 +11,6 @@ public class Player_JumpState : Player_AiredState
     {
         base.Enter();
 
-        //make obj go up, increase Y velocity
         player.SetVelocity(rb.linearVelocity.x, player.jumpForce);
     }
 
@@ -19,9 +18,9 @@ public class Player_JumpState : Player_AiredState
     {
         base.Update();
 
-        if (rb.linearVelocity.y < 0)
+        //We need to be surewe are not in jump attack state when we transfer to fall state
+        if (rb.linearVelocity.y < 0 && stateMachine.currentState != player.jumpAttackState)
             stateMachine.ChangeState(player.fallState);
 
-        // if Y velocity goes down, character falling, transfer to fall state
     }
 }
