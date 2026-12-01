@@ -38,6 +38,15 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 4187243747
+    locked: 0
+  - name: Ground
+    uniqueID: 3724215121
+    locked: 0
+  - name: Player
+    uniqueID: 2829624509
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
